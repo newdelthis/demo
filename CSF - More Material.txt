@@ -1,0 +1,3050 @@
+Defining a function: Use the def keyword.
+Function name: Give the function a meaningful name.
+Parameters: Functions can accept input values.
+Function body: Contains the statements to be executed.
+Calling a function: Use the function name followed by parentheses.
+Return value: A function can return a result using return.
+Arguments: Values passed to a function when calling it.
+Reusability: A function can be called multiple times.
+No parameters: A function need not accept any input.
+No return value: A function can simply perform an operation without returning anything.
+
+# Function definition
+def calculate_total(price, quantity):
+    total = price * quantity
+    return total
+
+# Function calls
+amount1 = calculate_total(100, 5)
+amount2 = calculate_total(250, 3)
+
+print("Amount 1:", amount1)
+print("Amount 2:", amount2)
+
+Exercise: Accept P (Principal): Initial amount  invested, R (Rate of Interest): Annual interest rate in percent, T (Time): Tenure in years from the user. Print the amount they will get back after T years. Use formula: Total Amount (A): A = P(1 + RT / 100). Total amount should be calculated inside a function.
+
+#################
+Function without parameters
+
+def greet():
+    print("Welcome to Python!")
+
+greet()
+greet()
+
+############
+Default arguments
+
+def greet(name, message="Good morning"):
+    print(message, name)
+
+greet("Amit")
+greet("Priya", "Welcome")
+##
+Modify the earlier example to use a default term of 5 years and rate of interest as 7% if the user does not pass any values for these parameters/arguments. Test it.
+
+def calculate_amount(p, r=7, t=5):
+    a = p * (1 + (r * t / 100))
+    return a
+
+p = float(input("Enter Principal Amount: "))
+r = input("Enter Rate of Interest: ")
+t = input("Enter Term: ")
+
+if r == "":
+    r = 7
+else:
+    r = float(r)
+
+if t == "":
+    t = 5
+else:
+    t = float(t)
+
+amount = calculate_amount(p, r, t)
+
+print("Total Amount: ", amount)
+
+
+
+###############
+Parameter names when calling a function
+def student(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+student(age=22, name="Rahul")
+
+
+
+
+
+
+################
+Positional arguments
+def subtract(a, b):
+    print(a - b)
+
+subtract(20, 5)
+subtract(5, 20)
+###############
+Variable length arguments
+
+def calculate_sum(*numbers):
+    print(numbers)
+    print("Sum =", sum(numbers))
+
+calculate_sum(10, 20)
+calculate_sum(10, 20, 30, 40)
+
+
+
+
+###############
+Variable length keyword arguments
+def display_details(**details):
+    print(details)
+
+display_details(name="Amit", age=25, city="Pune")
+
+
+
+
+
+
+###############
+x = 100 # global variable
+
+def display():
+    y = 50 # local variable
+    global x
+    print("Inside:", x, y)
+    x = 200
+
+display()
+
+print("Outside:", x)
+# print(y)
+####################
+Modifying a global variables
+count = 10
+
+def update():
+    global count
+    count = count + 5
+
+update()
+print(count)
+####################
+Lambda function/Body-less function/Short-cut function
+square = lambda x: x * x
+
+print(square(5))
+print(square(8))
+##################
+Without lambda
+def square(x):
+    return x * x
+##################
+
+
+Recursive function
+def factorial(n):
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+print(factorial(5))
+####
+n = 5 -> else -> return 5 * factorial (4)
+n = 4 -> else -> return 4 * factorial (3)
+n = 3 -> else -> return 3 * factorial (2)
+n = 2 -> else -> return 2 * factorial (1)
+n = 1 -> else -> return 1 * factorial (0)
+n = 0 -> if -> return 1
+==> 5 x 4 x 3 x 2 x 1 = 120
+
+
+
+
+
+
+
+###################
+1. Area of a Rectangle: Write a function that accepts length and breadth as arguments and returns the area of the rectangle. Formula: Area = Length × Breadth. Example: Length = 10, Breadth = 5, Area = 50.
+
+2. Convert Kilometres to Miles: Write a function that accepts distance in kilometres and returns the equivalent distance in miles. Formula: Miles = Kilometres × 0.621371. Example: 10 km = 6.21371 miles.
+
+3. Check Positive or Negative: Write a function that accepts a number and returns "Positive", "Negative" or "Zero" depending on its value. Example: 25 returns "Positive"; -10 returns "Negative".
+
+4. Print a Multiplication Table: Write a function that accepts a number and prints its multiplication table from 1 to 10. Example: For input 5, display 5, 10, 15, ... 50.
+
+5. Calculate Discount: Write a function that accepts the original price and discount percentage and returns the final price after discount. Formula: Final Price = Original Price − (Original Price × Discount Percentage / 100). Example: Price = 1000, Discount = 10%, Final Price = 900.
+
+6. Write a function that accepts a string and returns True if it is a palindrome, otherwise False. A palindrome is a word that reads the same forward and backward. Examples: MADAM, LEVEL, RADAR.
+
+7. Write a function that accepts an integer and returns whether the number is prime or not. A prime number is greater than 1 and is divisible only by 1 and itself. Examples: 7 is prime; 9 is not prime.
+
+8. Write a function that accepts temperature in Celsius and returns the equivalent temperature in Fahrenheit. Use the formula: F = (C × 9/5) + 32. Example: 0°C = 32°F.
+
+9. Write a function that accepts a string and returns the number of vowels present in it. Consider a, e, i, o, u as vowels. Handle both uppercase and lowercase letters. Example: "Education" contains 5 vowels.
+
+10. Write a function that accepts a list of numbers and returns a new list containing only the even numbers. An even number is exactly divisible by 2. Example: [10, 15, 20, 25, 30] should produce [10, 20, 30].
+############
+def is_palindrome(text):
+    text = text.lower()
+    return text == text[::-1]
+
+print(is_palindrome("MADAM"))
+print(is_palindrome("HELLO"))
+print(is_palindrome("LEVEL"))
+
+def is_prime(n):
+    if n <= 1:
+        return False
+
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+
+    return True
+
+print(is_prime(7))
+print(is_prime(9))
+print(is_prime(13))
+
+def celsius_to_fahrenheit(c):
+    f = (c * 9/5) + 32
+    return f
+
+print(celsius_to_fahrenheit(0))
+print(celsius_to_fahrenheit(25))
+print(celsius_to_fahrenheit(100))
+
+def count_vowels(text):
+    count = 0
+
+    for ch in text.lower():
+        if ch in "aeiou":
+            count += 1
+
+    return count
+
+print(count_vowels("Education"))
+print(count_vowels("Python"))
+print(count_vowels("COMPUTER"))
+
+def get_even_numbers(numbers):
+    result = []
+
+    for n in numbers:
+        if n % 2 == 0:
+            result.append(n)
+
+    return result
+
+numbers = [10, 15, 20, 25, 30]
+
+print(get_even_numbers(numbers))
+
+################################################
+Modules
+
+A module is a Python file containing reusable code.
+It can contain functions, variables and classes.
+Modules help organize programs and avoid rewriting code.
+Python provides many built-in modules, such as math, random, datetime and os.
+We can also create our own modules.
+
+Importing modules
+1. Importing complete module
+import math
+
+print(math.sqrt(25))
+print(math.pi)
+print(math.factorial(5))
+
+##
+import hashlib
+
+message = input("Enter a message: ")
+
+# Generate SHA-256 hash
+result = hashlib.sha256(message.encode())
+
+print("Original Message:", message)
+print("SHA-256 Hash:", result.hexdigest())
+
+
+2. Importing specific function
+from math import sqrt, factorial
+
+print(sqrt(36))
+print(factorial(5))
+
+3. Import with an alias
+import math as m
+
+print(m.sqrt(49))
+print(m.pi)
+
+4. Import everything
+from math import *
+
+print(sqrt(64))
+print(pi)
+
+##
+Useful built-in modules
+import math
+
+print(math.sqrt(100))
+print(math.ceil(4.3))
+print(math.floor(4.8))
+print(math.factorial(5))
+print(math.pow(2, 3))
+
+## 
+Random module
+import random
+
+print(random.randint(1, 100))
+print(random.random())
+
+names = ["Amit", "Rahul", "Priya", "Neha"]
+
+print(random.choice(names))
+random.shuffle(names)
+print(names)
+
+# Generate a random 4-digit pin
+import random
+
+pin = random.randint(1000, 9999)
+print("Your PIN is:", pin)
+
+# Generate a random 8-character password
+import random
+import string
+
+characters = string.ascii_letters + string.digits + string.punctuation
+
+password = ''.join(random.choice(characters) for i in range(8))
+
+print("Random Password:", password)
+
+##
+
+datetime module
+from datetime import datetime, date
+
+print(datetime.now())
+print(date.today())
+
+## User defined module
+Any python file can be imported as as module
+Create two files in the same directory
+
+mymath.py
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+	
+main.py
+import mymath
+
+print(mymath.add(10, 20))
+print(mymath.subtract(20, 5))
+print(mymath.multiply(5, 4))
+
+# Exercise
+Create two Python files in the same directory.
+File 1: security.py
+1. Write a function generate_pin() that uses the random module to generate and return a random 4-digit PIN (between 1000 and 9999).
+2. Write a function generate_password() that generates and returns a random 8-character password containing Uppercase and lowercase alphabets, Numbers (0–9), Special characters
+File 2: main.py
+1. Import the security module. 2. Call generate_pin() and display the generated PIN.
+3. Call generate_password() and display the generated password.
+4. Generate and display three different PINs and three different passwords by calling the functions multiple times.
+
+##
+Packages
+A package is a way of organizing related Python modules into directories.
+A package can contain multiple modules.
+Packages help organize large applications.
+A package commonly contains an __init__.py file to identify and initialize the package. Modern Python also supports namespace packages without this file.	
+
+## Creating a package
+myproject/
+│
+├── main.py
+│
+└── calculations/
+    ├── __init__.py
+    ├── arithmetic.py
+    └── geometry.py
+
+arithmetic.py
+def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b
+	
+geometry.py
+def area_rectangle(length, breadth):
+    return length * breadth
+
+def area_circle(radius):
+    return 3.14 * radius * radius
+
+main.py
+from calculations import arithmetic
+from calculations.geometry import area_circle
+
+print(arithmetic.add(10, 20))
+print(arithmetic.multiply(5, 4))
+
+print(area_circle(5))
+
+Run: python main.py
+Module						Package
+Usually a single .py file	Usually a directory containing modules
+
+Contains functions, variables and classes	Organizes related modules
+Example: math	Example: calculations
+
+## Exercise: Password cracking package
+password_project/
+│
+├── main.py
+│
+└── security/
+    ├── __init__.py
+    ├── hashing.py
+    └── verification.py
+
+security\hashing.py
+Write a function generate_hash(password) that accepts a password and returns its SHA-256 hash using the hashlib module.
+Write a function create_password_dictionary() that creates and returns a dictionary containing five sample passwords (password123, user@123, today, cdac, birthday123) as keys and their corresponding SHA-256 hashes as values.
+
+security\verification.py
+Write a function verify_password(password, password_dictionary) that accepts a password and a dictionary.
+Generate the SHA-256 hash of the entered password.
+Check whether the generated hash exists in the dictionary values.
+Return True if a match is found, otherwise return False.
+
+main.py
+Import the required functions from the security package.
+Create the password dictionary.
+Accept a password from the user.
+Call verify_password() and display whether the password was found in the dictionary.
+Test the program with both existing and non-existing passwords.
+
+## File handling
+File need:
+Store information permanently.
+Read previously stored information.
+Update existing information.
+Generate reports and maintain records.
+Exchange information between programs.
+
+## Writing to a file
+f = open("students.txt", "w")
+
+f.write("Amit\n")
+f.write("Rahul\n")
+f.write("Priya\n")
+
+f.close()
+
+print("File written successfully")
+
+## Reading from a file, method 1
+f = open("students.txt", "r")
+
+data = f.read()
+
+print(data)
+
+f.close()
+
+## Reading from a file, method 2 - readline()
+f = open("students.txt", "r")
+
+print(f.readline())
+print(f.readline())
+
+f.close()
+
+## Method 3: readlines()
+f = open("students.txt", "r")
+
+data = f.readlines()
+
+print(data)
+
+f.close()
+
+## Method 4: Read line by line in a loop
+f = open("students.txt", "r")
+
+for line in f:
+    print(line.strip())
+
+f.close()
+
+## Appending to a file
+f = open("students.txt", "a")
+
+f.write("Neha\n")
+f.write("Kiran\n")
+
+f.close()
+
+print("Data appended successfully")
+
+## Using "with": Automatically closes a file after the operation is complete, even if there is any error
+f = open("students.txt", "r")
+data = f.read()
+f.close()
+
+with open("students.txt", "r") as f:
+    data = f.read()
+    print(data)
+
+## Handling file exceptions
+try:
+    with open("students.txt", "r") as f:
+        data = f.read()
+        print(data)
+
+except FileNotFoundError:
+    print("File does not exist")
+
+except PermissionError:
+    print("Permission denied")
+
+except Exception as e:
+    print("Error:", e)
+
+## Full example
+def add_student():
+    name = input("Enter student name: ")
+    marks = input("Enter marks: ")
+
+    with open("students.txt", "a") as f:
+        f.write(name + "," + marks + "\n")
+
+    print("Student record added")
+
+
+def display_students():
+    try:
+        with open("students.txt", "r") as f:
+            for line in f:
+                name, marks = line.strip().split(",")
+                print("Name:", name, "Marks:", marks)
+
+    except FileNotFoundError:
+        print("No student records found")
+
+
+while True:
+    print("\n1. Add Student")
+    print("2. Display Students")
+    print("3. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        add_student()
+
+    elif choice == "2":
+        display_students()
+
+    elif choice == "3":
+        break
+
+    else:
+        print("Invalid choice")
+
+
+import os
+
+filename = "students.txt"
+
+
+# 1. Check whether the file exists
+if os.path.exists(filename):
+    print("File already exists.")
+else:
+    print("File does not exist.")
+
+
+# 2. Create the file if it does not exist
+if not os.path.exists(filename):
+    f = open(filename, "w")
+    f.close()
+    print("New file created.")
+
+
+# 3. Write data into the file
+# "w" = write mode (overwrites existing content)
+
+f = open(filename, "w")
+
+f.write("Amit\n")
+f.write("Neha\n")
+f.write("Rahul\n")
+f.write("Priya\n")
+
+f.close()
+
+print("\nData written successfully.")
+
+
+# 4. Read the complete file
+f = open(filename, "r")
+
+data = f.read()
+
+print("\nComplete file contents:")
+print(data)
+
+f.close()
+
+
+# 5. Read the file line by line
+f = open(filename, "r")
+
+print("Reading line by line:")
+
+for line in f:
+    print(line.strip())
+
+f.close()
+
+
+# 6. Append new data to the file
+# "a" = append mode (adds data at the end)
+
+f = open(filename, "a")
+
+f.write("Sneha\n")
+f.write("Kiran\n")
+
+f.close()
+
+print("\nNew students added.")
+
+
+# 7. Read all lines into a list
+f = open(filename, "r")
+
+students = f.readlines()
+
+print("\nStudents as a list:")
+print(students)
+
+f.close()
+
+
+# 8. Count the number of students
+print("\nTotal students:", len(students))
+
+
+# 9. Search for a particular student
+students = [line.strip() for line in students]
+
+search_name = "Rahul"
+status = "found in the file." if search_name in students else "not found."
+print(f"{search_name} {status}")
+
+
+
+# 10. Use with open (recommended approach)
+# Python automatically closes the file
+
+print("\nReading using with open:")
+
+with open(filename, "r") as f:
+    for line in f:
+        print(line.strip())
+
+print("\nFile handling demonstration completed.")
+
+
+import os
+
+filename = "students.txt"
+
+# Student dictionary
+# Each student has marks in two subjects
+
+students = {
+    "Amit": {"Python": 85, "Java": 78},
+    "Neha": {"Python": 92, "Java": 88},
+    "Rahul": {"Python": 65, "Java": 72},
+    "Priya": {"Python": 76, "Java": 95},
+    "Sneha": {"Python": 55, "Java": 68}
+}
+
+# 1. Check whether the file exists
+
+if os.path.exists(filename):
+    print("File already exists.")
+else:
+    print("File does not exist.")
+
+# 2. Create the file if it does not exist
+
+if not os.path.exists(filename):
+    f = open(filename, "w")
+    f.close()
+    print("New file created.")
+
+# 3. Write student data into the file
+
+f = open(filename, "w")
+
+for name, marks in students.items():
+    f.write(f"{name},{marks['Python']},{marks['Java']}\n")
+
+f.close()
+
+print("\nStudent data written successfully.")
+
+# 4. Read the complete file
+
+f = open(filename, "r")
+
+data = f.read()
+
+print("\nComplete file contents:")
+print(data)
+
+f.close()
+
+# 5. Read file line by line
+
+print("Reading line by line:")
+
+f = open(filename, "r")
+
+for line in f:
+    print(line.strip())
+
+f.close()
+
+# 6. Load file data into a dictionary
+
+students = {}
+
+f = open(filename, "r")
+
+for line in f:
+    name, python_marks, java_marks = line.strip().split(",")
+
+    students[name] = {
+        "Python": int(python_marks),
+        "Java": int(java_marks)
+    }
+
+f.close()
+
+# 7. Search for a particular student
+
+search_name = "Rahul"
+
+if search_name in students:
+    print("\nStudent found:", search_name)
+    print("Python marks:", students[search_name]["Python"])
+    print("Java marks:", students[search_name]["Java"])
+else:
+    print("\nStudent not found.")
+
+# 8. Find students scoring between 70 and 90 in Python
+
+print("\nStudents scoring between 70 and 90 in Python:")
+
+for name, marks in students.items():
+    if 70 <= marks["Python"] <= 90:
+        print(name, marks["Python"])
+
+# 9. Calculate total marks of each student
+
+print("\nTotal marks:")
+
+for name, marks in students.items():
+    total = marks["Python"] + marks["Java"]
+    print(name, total)
+
+# 10. Calculate average marks of each student
+
+print("\nAverage marks:")
+
+for name, marks in students.items():
+    total = marks["Python"] + marks["Java"]
+    average = total / 2
+    print(name, average)
+
+# 11. Find highest marks in Python
+
+highest = 0
+topper = ""
+
+for name, marks in students.items():
+    if marks["Python"] > highest:
+        highest = marks["Python"]
+        topper = name
+
+print("\nHighest marks in Python:")
+print(topper, highest)
+
+# 12. Find highest marks in Java
+
+highest = 0
+topper = ""
+
+for name, marks in students.items():
+    if marks["Java"] > highest:
+        highest = marks["Java"]
+        topper = name
+
+print("\nHighest marks in Java:")
+print(topper, highest)
+
+# 13. Calculate class average in Python
+
+total = 0
+
+for name, marks in students.items():
+    total = total + marks["Python"]
+
+average = total / len(students)
+
+print("\nClass average in Python:", average)
+
+# 14. Calculate class average in Java
+
+total = 0
+
+for name, marks in students.items():
+    total = total + marks["Java"]
+
+average = total / len(students)
+
+print("Class average in Java:", average)
+
+
+# 1. Accept 10 transactions
+
+for i in range(10):
+
+    name = input("Enter account holder name: ")
+    amount = float(input("Enter amount (+ deposit, - withdrawal): "))
+
+    # 2. Save transaction in file
+    with open("bank.txt", "a") as f:
+        f.write(name + "," + str(amount) + "\n")
+
+
+# 3. Create dictionary to store balances
+accounts = {}
+
+# 4. Read transactions from file
+with open("bank.txt", "r") as f:
+
+    for line in f:
+
+        name, amount = line.strip().split(",")
+
+        amount = float(amount)
+
+        if name in accounts:
+            accounts[name] = accounts[name] + amount
+        else:
+            accounts[name] = amount
+
+
+# 5. Display account balances
+print("\nBank Account Balances")
+
+for name in accounts:
+    print(name, ":", accounts[name])
+============
+Problem: accept 10 words from user, save in file, and print all. also print words and count whose length is < 3
+
+# 1. Accept 10 words and save them in a file
+with open("words.txt", "w") as f:
+    for i in range(10):
+        word = input("Enter a word: ")
+        f.write(word + "\n")
+
+
+# 2. Read and print all words
+
+print("\nAll words:")
+
+with open("words.txt", "r") as f:
+
+    for line in f:
+        print(line.strip())
+
+
+# 3. Print words whose length is less than 3
+
+print("\nWords having length less than 3:")
+
+count = 0
+
+with open("words.txt", "r") as f:
+
+    for line in f:
+        word = line.strip()
+
+        if len(word) < 3:
+            print(word)
+            count = count + 1
+
+
+# 4. Print the count
+
+print("Number of words with length less than 3:", count)
+##########
+ code to copy all words that start with a from word.txt to wordcopy.txt
+# 1. Open the source file and destination file
+
+with open("word.txt", "r") as source:
+    with open("wordcopy.txt", "w") as destination:
+
+        # 2. Read each word from the source file
+        for line in source:
+
+            word = line.strip()
+
+            # 3. Check whether the word starts with 'a'
+            if word.startswith("a"):
+
+                # 4. Copy the word to the destination file
+                destination.write(word + "\n")
+
+
+# 5. Display the copied words
+print("Words starting with 'a':")
+
+with open("wordcopy.txt", "r") as f:
+
+    for line in f:
+        print(line.strip())
+###
+accept 10 port numbers from the user and save them in either internal.txt, external.txt or dynamic.txt depending on the value
+- Internal ports: 0–1023
+- External (registered) ports: 1024–49151
+- Dynamic/private ports: 49152–65535
+
+# Accept 10 port numbers and save them in appropriate files
+
+for i in range(10):
+
+    port = int(input("Enter a port number: "))
+
+    if port >= 0 and port <= 1023:
+
+        with open("internal.txt", "a") as f:
+            f.write(str(port) + "\n")
+
+        print("Saved in internal.txt")
+
+    elif port >= 1024 and port <= 49151:
+
+        with open("external.txt", "a") as f:
+            f.write(str(port) + "\n")
+
+        print("Saved in external.txt")
+
+    elif port >= 49152 and port <= 65535:
+
+        with open("dynamic.txt", "a") as f:
+            f.write(str(port) + "\n")
+
+        print("Saved in dynamic.txt")
+
+    else:
+        print("Invalid port number")
+
+###
+find which file has max records
+# 1. List of files
+files = ["internal.txt", "external.txt", "dynamic.txt"]
+
+# 2. Find the file having maximum records
+max_count = 0
+max_file = ""
+
+for filename in files:
+
+    with open(filename, "r") as f:
+        count = 0
+
+        for line in f:
+            count = count + 1
+
+    print(filename, ":", count, "records")
+
+    if count > max_count:
+        max_count = count
+        max_file = filename
+
+
+# 3. Display the result
+print("\nFile with maximum records:", max_file)
+print("Number of records:", max_count)
+################################
+Exception handling
+
+Exception handling is used to handle errors that occur while a program is running. It prevents the program from terminating abruptly.
+Exception = Error
+
+# Division by zero
+a = 10
+b = 0
+print(a / b)       # ZeroDivisionError
+
+# Invalid conversion
+num = int("hello") # ValueError
+
+# Accessing an invalid list index
+numbers = [10, 20, 30]
+print(numbers[5])  # IndexError
+
+try and except
+- try: Contains code that may generate an exception.
+- except: Contains code to handle the exception.
+
+try:
+    a = int(input("Enter first number: "))
+    b = int(input("Enter second number: "))
+    print("Result:", a / b)
+except:
+    print("Some error occurred!")
+	
+If an error occurs in the try block, Python executes the except block.
+
+3. Handling specific exceptions
+We can handle different types of exceptions separately.
+
+try:
+    a = int(input("Enter first number: "))
+    b = int(input("Enter second number: "))
+
+    print("Result:", a / b)
+
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+
+except ValueError:
+    print("Please enter numbers only!")
+
+Using else
+The else block executes only when no exception occurs.
+
+try:
+    num = int(input("Enter a number: "))
+
+except ValueError:
+    print("Invalid input!")
+
+else:
+    print("You entered:", num)
+	
+The finally block executes whether an exception occurs or not.
+
+try:
+    a = int(input("Enter a number: "))
+    print(100 / a)
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+except ValueError:
+    print("Invalid input!")
+finally:
+    print("Program completed.")
+
+
+Exception	When does it occur?
+ZeroDivisionError	Dividing by zero
+ValueError	Invalid value conversion
+TypeError	Incompatible data types
+IndexError	Invalid list index
+KeyError	Dictionary key not found
+NameError	Variable not defined
+FileNotFoundError	File does not exist
+ModuleNotFoundError	Module cannot be found
+
+file handling exceptions
+try:
+    f = open("students.txt", "r")
+
+    for line in f:
+        print(line.strip())
+
+    f.close()
+
+except FileNotFoundError:
+    print("File does not exist!")
+
+finally:
+    print("File operation completed.")
+
+raising an exception - we can raise an exception
+age = int(input("Enter your age: "))
+
+try:
+    if age < 18:
+        raise ValueError("Age must be 18 or above")
+    print("Eligible")
+
+except ValueError as e:
+    print("Error:", e)
+	
+Exercises
+1. Accept two numbers and perform division. Handle division by zero.
+2. Accept a number from the user and calculate its square. Handle invalid input.
+3. Accept 5 numbers from the user and store them in a list. Handle invalid input.
+4. Accept a filename and display its contents. Handle the case where the file does not exist.
+5. Accept a student's marks. Raise an exception if marks are less than 0 or greater than 100.
+##############
+classes and objects
+
+What is a class?
+class is a blueprint or template used to create objects.
+
+For example, consider a student. Every student has:
+- Name
+- Roll number
+- Marks
+A class defines these properties and the operations that can be performed on them.
+
+Creating a class using the class keyword
+class Student:
+    name = "Amit"
+    rollno = 101
+    marks = 85
+
+Object = Instance of a class
+class Student:
+
+    name = "Amit"
+    rollno = 101
+    marks = 85
+
+
+# Create an object
+s1 = Student()
+
+# Access object properties
+print(s1.name)
+print(s1.rollno)
+print(s1.marks)
+
+We can create multiple objects of the same class
+class Student:
+
+    name = "Amit"
+    rollno = 101
+    marks = 85
+
+
+s1 = Student()
+s2 = Student()
+
+print(s1.name)
+print(s2.name)
+
+Both objects have the same values because the properties are defined directly in the class.
+
+But how do we give different values to different objects?
+
+Constructor: The __init__() method
+The __init__() method is automatically called when an object is created.
+
+It is used to initialize object properties.
+
+class Student:
+
+    def __init__(self, name, rollno, marks):
+        self.name = name
+        self.rollno = rollno
+        self.marks = marks
+
+
+# Create objects
+s1 = Student("Amit", 101, 85)
+s2 = Student("Neha", 102, 92)
+
+# Display details
+print(s1.name, s1.rollno, s1.marks)
+print(s2.name, s2.rollno, s2.marks)
+
+Understanding self:
+- self refers to the current object.
+- self.name represents the name belonging to that particular object.
+- self.marks represents the marks belonging to that particular object.
+
+Methods: Functions inside a class
+class Student:
+
+    def __init__(self, name, rollno, marks):
+        self.name = name
+        self.rollno = rollno
+        self.marks = marks
+
+    def display(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.rollno)
+        print("Marks:", self.marks)
+
+
+s1 = Student("Amit", 101, 85)
+s2 = Student("Neha", 102, 92)
+
+s1.display()
+s2.display()
+
+Modifying object properties
+class Student:
+
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+
+s1 = Student("Amit", 85)
+
+print(s1.marks)
+
+# Modify marks
+s1.marks = 95
+
+print(s1.marks)
+
+Practical example: bank account
+class BankAccount:
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance = self.balance + amount
+
+    def withdraw(self, amount):
+        self.balance = self.balance - amount
+
+    def display(self):
+        print("Account Holder:", self.name)
+        print("Balance:", self.balance)
+
+a1 = BankAccount("Amit", 5000)
+a1.display()
+
+a1.deposit(2000)
+a1.withdraw(1000)
+
+a1.display()
+
+
+
+Exercises
+Employee class: Accept employee name, employee ID and salary. Create two objects and display their details.
+Rectangle class: Accept length and breadth. Create methods to calculate area and perimeter.
+Circle class: Accept radius. Create methods to calculate area and circumference.
+Book class: Accept book title, author and price. Create three objects and display their details.
+Bank Account class: Accept account holder name and initial balance. Create methods for deposit, withdrawal and balance display.
+
+Private attributes
+1. Private Attributes
+In Python, we use two underscores (__) before an attribute name to indicate that it is private.
+
+class BankAccount:
+    def __init__(self, balance,acc_type):
+        self.__balance = balance
+		self.acc_type = acc_type
+
+    def display(self):
+        print("Balance:", self.__balance)
+		print("Acc type:", self.acc_type)
+
+a1 = BankAccount(5000,'saving')
+a1.display()
+print(a1.acc_type)
+print(a1.__balance)
+
+The attribute __balance cannot normally be accessed directly using a1.__balance.
+
+Important: Python does not enforce strict private access. This is a mechanism to discourage direct access.
+
+2. Name Mangling
+Python internally changes the name of an attribute that starts with two underscores.
+
+For example:
+class BankAccount:
+
+    def __init__(self, balance):
+        self.__balance = balance
+
+
+a1 = BankAccount(5000)
+
+print(a1._BankAccount__balance)
+
+Internally Python changes __balance to _BankAccount__balance
+
+This process is called name mangling.
+
+It is mainly used to avoid accidental access and naming conflicts, especially in inheritance.
+############
+Inheritance, Operator Overloading, Polymorphism and Duck Typing
+
+1. Inheritance
+Inheritance allows us to create a new class using an existing class. The new class inherits the attributes and methods of the existing class.
+
+The existing class is called the parent class, and the new class is called the child class.
+Example 1: Bank Account
+A bank offers different types of accounts, such as savings accounts and current accounts. Both account types have common properties such as account holder name and balance.
+
+Instead of defining these properties separately in both classes, we can create a common parent class.
+
+class BankAccount:
+
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+    def display(self):
+        print("Account Holder:", self.name)
+        print("Balance:", self.balance)
+
+
+class SavingsAccount(BankAccount):
+
+    def calculate_interest(self):
+        interest = self.balance * 0.05
+        print("Interest:", interest)
+
+
+class CurrentAccount(BankAccount):
+
+    def display_type(self):
+        print("Account Type: Current Account")
+
+
+# Create objects
+s1 = SavingsAccount("Amit", 100000)
+c1 = CurrentAccount("Neha", 200000)
+
+s1.display()
+s1.calculate_interest()
+
+print()
+
+c1.display()
+c1.display_type()
+
+Types of inheritance
+Type	Description
+Single	One child inherits from one parent
+Simple
+
+Multilevel	A class inherits from another child class
+class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+
+class SavingsAccount(BankAccount):
+    def add_interest(self, rate):
+        self.balance += self.balance * rate
+
+
+class SeniorCitizenSavingsAccount(SavingsAccount):
+    def add_bonus_interest(self):
+        # Extra 1% bonus on top of regular savings interest
+        self.add_interest(0.01)
+        return f"Senior bonus applied. Balance: {self.balance}"
+
+
+senior_acc = SeniorCitizenSavingsAccount("Meera", 2000)
+senior_acc.deposit(500)                 # From BankAccount
+senior_acc.add_interest(0.05)           # From SavingsAccount
+print(senior_acc.add_bonus_interest())  # From SeniorCitizenSavingsAccount
+
+Multiple	One child inherits from multiple parent classes
+class BankAccount:
+    def check_cash_balance(self):
+        return "Cash Balance: $15,000"
+
+class InvestmentPortfolio:
+    def check_stock_value(self):
+        return "Stock Value: $40,000"
+
+class WealthManagementAccount(BankAccount, InvestmentPortfolio):
+    def total_net_worth(self):
+        return "Combined Banking + Investment view active"
+
+
+wealth = WealthManagementAccount()
+print(wealth.check_cash_balance())  # From BankAccount
+print(wealth.check_stock_value())   # From InvestmentPortfolio
+print(wealth.total_net_worth())     # From WealthManagementAccount
+
+Hierarchical	Multiple child classes inherit from one parent
+Same as saving and current from bank account
+
+Hybrid	Combination of different inheritance types
+class BankAccount:
+    def __init__(self, customer_name):
+        self.customer_name = customer_name
+
+
+class SavingsAccount(BankAccount):
+    def get_savings_perks(self):
+        return f"{self.customer_name}: Free ATM withdrawals"
+
+
+class CreditCardAccount(BankAccount):
+    def get_card_perks(self):
+        return f"{self.customer_name}: 2% cashback on dining"
+
+
+class ComboPrivilegeAccount(SavingsAccount, CreditCardAccount):
+    def summary(self):
+        return f"{self.get_savings_perks()} + {self.get_card_perks()}"
+
+
+combo = ComboPrivilegeAccount("Rohan")
+print(combo.summary())
+
+Method Overriding
+Method overriding occurs when a child class defines a method with the same name as a method in its parent class.
+The child class provides its own implementation of that method.
+Example: Different Bank Account Interest Rates
+Savings accounts and fixed deposit accounts may have different interest rates. We can define a common calculate_interest() method in the parent class and override it in the child classes.
+
+class BankAccount:
+
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+    def calculate_interest(self):
+        print("Interest calculation")
+
+
+class SavingsAccount(BankAccount):
+
+    def calculate_interest(self):
+        interest = self.balance * 0.04
+        print("Savings Interest:", interest)
+
+
+class FixedDeposit(BankAccount):
+
+    def calculate_interest(self):
+        interest = self.balance * 0.07
+        print("Fixed Deposit Interest:", interest)
+
+
+s1 = SavingsAccount("Amit", 100000)
+f1 = FixedDeposit("Neha", 100000)
+
+s1.calculate_interest()
+f1.calculate_interest()
+
+Notice that both child classes have a method called calculate_interest(), but their implementations are different.
+
+Using super()
+The super() function allows a child class to call methods of its parent class.
+It is commonly used to call the parent's constructor and initialize common attributes.
+Example: Bank Account
+
+class BankAccount:
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+
+class SavingsAccount(BankAccount):
+
+    def __init__(self, name, balance, interest_rate):
+
+        super().__init__(name, balance)
+
+        self.interest_rate = interest_rate
+
+    def display(self):
+        print("Name:", self.name)
+        print("Balance:", self.balance)
+        print("Interest Rate:", self.interest_rate)
+
+
+s1 = SavingsAccount("Amit", 100000, 4)
+s1.display()
+
+Here:
+- super().__init__(name, balance) calls the constructor of the parent class.
+- The parent initializes name and balance.
+- The child initializes its additional attribute interest_rate.
+We can also use super() to call a parent method.
+
+class BankAccount:
+
+    def display(self):
+        print("Bank Account Details")
+
+
+class SavingsAccount(BankAccount):
+
+    def display(self):
+        super().display()
+        print("Savings Account Details")
+
+
+s1 = SavingsAccount()
+s1.display()
+
+Operator Overloading
+Operator overloading allows us to define how operators such as +, -, * and == work with objects.
+
+For example:
+a = 10
+b = 20
+print(a + b)
+
+Python already knows how to add two integers. But what happens when we use + with two objects?
+
+We can define this behaviour using special methods called dunder methods (double underscore methods).
+Example 1: Shopping Cart
+Suppose a customer has two shopping carts. We want to use the + operator to combine their total amounts.
+
+class ShoppingCart:
+
+    def __init__(self, amount):
+        self.amount = amount
+
+    def __add__(self, other):
+        return self.amount + other.amount
+
+
+cart1 = ShoppingCart(1500)
+cart2 = ShoppingCart(2500)
+
+total = cart1 + cart2
+
+print("Total Amount:", total)
+
+cart1 + cart2 internally calls cart1.__add__(cart2)
+
+Example: compare student marks
+class Student:
+
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def __gt__(self, other):
+        return self.marks > other.marks
+
+
+s1 = Student("Amit", 85)
+s2 = Student("Neha", 92)
+
+if s1 > s2:
+    print(s1.name, "has higher marks")
+else:
+    print(s2.name, "has higher marks")
+	
+Polymorphism
+Polymorphism means "many forms".
+It allows the same method name or operation to behave differently for different objects.
+Example: Payment System
+An online shopping application may support different payment methods:
+- Credit card
+- UPI
+- Net banking
+All three payment methods perform a payment operation, but their implementations are different.
+
+class CreditCard:
+
+    def pay(self, amount):
+        print("Paid", amount, "using Credit Card")
+
+
+class UPI:
+
+    def pay(self, amount):
+        print("Paid", amount, "using UPI")
+
+
+class NetBanking:
+
+    def pay(self, amount):
+        print("Paid", amount, "using Net Banking")
+
+
+p1 = CreditCard()
+p2 = UPI()
+p3 = NetBanking()
+
+p1.pay(5000)
+p2.pay(2000)
+p3.pay(3000)
+
+The same method pay() behaves differently depending on the object.
+
+6. Duck Typing
+Duck typing is a Python feature in which the type of an object is less important than the methods it supports.
+
+The idea is:
+
+"If it walks like a duck and quacks like a duck, treat it like a duck."
+
+In Python, we can pass different types of objects to a function, provided they support the required method.
+Example: Notification System
+Suppose an application sends notifications using email, SMS or WhatsApp.
+
+Each class provides a send() method.
+
+class Email:
+
+    def send(self):
+        print("Sending Email")
+
+
+class SMS:
+
+    def send(self):
+        print("Sending SMS")
+
+
+class WhatsApp:
+
+    def send(self):
+        print("Sending WhatsApp message")
+
+
+def send_notification(obj):
+    obj.send()
+
+
+send_notification(Email())
+send_notification(SMS())
+send_notification(WhatsApp())
+
+Notice:
+- The function send_notification() does not check the class of the object.
+- It simply calls the send() method.
+- Any object that provides a suitable send() method can be passed.
+This is called duck typing.
+
+Important difference: Duck typing does not require inheritance. The classes Email, SMS and WhatsApp do not need a common parent class.
+
+Full example
+An organization has three types of employees:
+- Permanent employees
+- Contract employees
+- Managers
+All employees have a name and basic salary, but their salary calculations are different.
+
+class Employee:
+
+    def __init__(self, name, basic_salary):
+        self.name = name
+        self.basic_salary = basic_salary
+
+    def calculate_salary(self):
+        return self.basic_salary
+
+
+class PermanentEmployee(Employee):
+
+    def calculate_salary(self):
+        return self.basic_salary + 5000
+
+
+class ContractEmployee(Employee):
+
+    def calculate_salary(self):
+        return self.basic_salary
+
+
+class Manager(Employee):
+
+    def calculate_salary(self):
+        return self.basic_salary + 15000
+
+
+# Create employee objects
+employees = [
+    PermanentEmployee("Amit", 40000),
+    ContractEmployee("Neha", 35000),
+    Manager("Rahul", 60000)
+]
+
+
+# Calculate salaries
+for e in employees:
+    print(e.name, ":", e.calculate_salary())
+	
+Exercises
+Library: Create a LibraryItem parent class and Book and Magazine child classes. Override a display() method.
+Shopping: Create a ShoppingCart class and overload + to combine two shopping carts.
+Education: Create a Student class and overload > to compare two students based on marks.
+Hospital: Create Doctor, Nurse and Receptionist classes with a common work() method. Demonstrate polymorphism.
+Notification: Create Email, SMS and WhatsApp classes with a send() method. Write a common function to send notifications using duck typing.
+Employee Management: Create an Employee class and derive PermanentEmployee, ContractEmployee and Manager classes. Calculate salaries differently for each employee.
+===================================
+Python Networking
+1. Scapy Library
+
+Purpose: Creating, sending, receiving and analysing network packets.
+
+Scapy supports protocols such as Ethernet, IP, TCP, UDP, ICMP and DNS.
+
+Important functions:
+- ls() – List available protocol layers.
+- ls(IP) – Display fields of the IP layer.
+- show() – Display packet details.
+- summary() – Display a one-line packet summary.
+- hexdump() – Display packet contents in hexadecimal.
+- sr1() – Send a packet and receive the first response.
+- sniff() – Capture network packets.
+- rdpcap() – Read packets from a PCAP file.
+- wrpcap() – Write packets to a PCAP file.
+
+IP packet
+# pip install scapy
+# Manually install a software npcap
+from scapy.all import *
+
+packet = IP(dst="8.8.8.8")
+packet.show()
+print(packet.summary())
+
+ICMP
+from scapy.all import *
+
+packet = IP(dst="8.8.8.8") / ICMP()
+packet.show()
+
+Sending a packet and receiving a response
+from scapy.all import *
+
+packet = IP(dst="8.8.8.8") / ICMP()
+response = sr1(packet, timeout=3)
+
+if response:
+    response.show()
+else:
+    print("No response received")
+	
+Capturing 5 packets
+from scapy.all import *
+
+packets = sniff(count=5)
+
+for packet in packets:
+    print(packet.summary())
+
+ipaddress module: useful for working with ipv4 and ipv6 networks
+Important functions and properties:
+- ip_address() – Create and validate an IP address.
+- ip_network() – Create an IP network.
+- ip_interface() – Represent an IP address with a prefix.
+- is_private – Check whether an IP is private.
+- is_global – Check whether an IP is globally reachable.
+- is_loopback – Check whether an IP is a loopback address.
+- is_multicast – Check whether an IP is multicast.
+- network_address – Obtain the network address.
+- broadcast_address – Obtain the broadcast address.
+- num_addresses – Count addresses in a network.
+- hosts() – Get usable host addresses.
+- subnets() – Divide a network into smaller networks.
+- overlaps() – Check whether two networks overlap.
+
+validate an ip address
+import ipaddress
+
+ip = ipaddress.ip_address("192.168.1.10")
+
+print("IP Address:", ip)
+print("Version:", ip.version)
+print("Private:", ip.is_private)
+print("Loopback:", ip.is_loopback)
+
+analyzing a network
+import ipaddress
+
+net = ipaddress.ip_network("192.168.1.0/24")
+
+print("Network:", net.network_address)
+print("Broadcast:", net.broadcast_address)
+print("Netmask:", net.netmask)
+print("Number of addresses:", net.num_addresses)
+
+does an ip belong to a network?
+import ipaddress
+
+ip = ipaddress.ip_address("192.168.1.25")
+net = ipaddress.ip_network("192.168.1.0/24")
+
+print(ip in net)
+
+DNS module: Performing DNS queries and retrieving DNS records
+pip install dnspython
+
+Important functions:
+- dns.resolver.resolve() – Query DNS records.
+- A – Retrieve IPv4 address records.
+- AAAA – Retrieve IPv6 address records.
+- MX – Retrieve mail server records.
+- NS – Retrieve name server records.
+- CNAME – Retrieve canonical name records.
+- PTR – Retrieve reverse DNS records.
+- dns.reversename.from_address() – Convert an IP address into a reverse DNS query name.
+
+find IP of a domain
+import dns.resolver
+
+answers = dns.resolver.resolve("google.com", "A")
+
+for answer in answers:
+    print(answer)
+	
+retrieve different DNS records
+import dns.resolver
+
+domain = "google.com"
+
+for record_type in ["A", "AAAA", "MX", "NS"]:
+    print("\n", record_type, "Records")
+
+    try:
+        answers = dns.resolver.resolve(domain, record_type)
+
+        for answer in answers:
+            print(answer)
+
+    except Exception as e:
+        print("Unable to retrieve records:", e)
+		
+
+reverse DNS lookup
+import dns.resolver
+import dns.reversename
+
+ip = "8.8.8.8"
+
+query = dns.reversename.from_address(ip)
+answer = dns.resolver.resolve(query, "PTR")
+
+for record in answer:
+    print(record)
+
+dnslib Library
+Purpose: Creating, parsing and manipulating DNS messages and records.
+
+pip install dnslib
+
+Important classes and functions:
+- DNSRecord – Create and parse DNS messages.
+- DNSHeader – Represent DNS header fields.
+- DNSQuestion – Represent a DNS query question.
+- RR – Create DNS resource records.
+- QTYPE – Represent DNS record types.
+- A – Create an IPv4 address record.
+- AAAA – Create an IPv6 address record.
+- MX – Create a mail exchange record.
+- NS – Create a name server record.
+- DNSRecord.parse() – Parse a DNS message.
+
+Create a DNS query
+from dnslib import DNSRecord
+
+query = DNSRecord.question("google.com", "A")
+
+print(query)
+
+Create a DNS response
+from dnslib import DNSRecord, RR, A
+
+query = DNSRecord.question("example.com", "A")
+
+reply = query.reply()
+
+reply.add_answer(
+    RR("example.com", rdata=A("192.168.1.100"))
+)
+
+print(reply)
+
+Parsing a DNS message
+from dnslib import DNSRecord
+
+query = DNSRecord.question("google.com", "A")
+
+data = query.pack()
+
+parsed = DNSRecord.parse(data)
+
+print(parsed)
+
+Exercises
+1\. **Network Information Tool:** Write a Python program that accepts an IP address and displays its version, address type, and whether it is private or global. Also identify whether it is a loopback or multicast address.
+
+2\. **Subnet Calculator:** Accept an IP address and subnet prefix from the user. Display the network address, broadcast address, subnet mask, total number of addresses and usable host addresses.
+
+3\. **IP Range Checker:** Accept a network address and a list of five IP addresses. Identify which addresses belong to the specified network.
+
+4\. **Subnet Comparison:** Accept two network addresses and determine whether they overlap. Also check whether one network is a subnet of the other.
+
+5\. **Domain Information Collector:** Accept a domain name and retrieve its A, AAAA, MX and NS records. Display the results in a structured format.
+
+6\. **Domain Comparison:** Accept three domain names and retrieve their IPv4 addresses. Compare the number of IP addresses returned for each domain.
+
+7\. **Reverse DNS Checker:** Accept five IP addresses and perform reverse DNS lookup. Display the corresponding hostnames wherever available.
+
+8\. **Packet Protocol Identifier:** Read a PCAP file and identify the number of TCP, UDP, ICMP and DNS packets. Display the count of each protocol.
+
+9\. **Packet Statistics Generator:** Read a PCAP file and display the total number of packets, unique source IP addresses, unique destination IP addresses and the most frequently occurring source IP address.
+
+10\. **Simple DNS Server:** Using dnslib, create a simple DNS server that responds to queries for `college.local` with the IP address `192.168.1.100`. For other domain names, return an appropriate response indicating that the domain is not available.
+
+Note: For exercises 8 and 9, students can use an existing PCAP file or capture packets from their own authorised network.
+
+Python Libraries for Web Scraping and Windows System Administration
+Beautiful Soup, telnetlib, win32evtlog, os, winreg and wmi
+1. Web scraping and network connectivity – Beautiful Soup and telnetlib.
+2. Operating system and Windows administration – os, win32evtlog, winreg and wmi.
+
+1. Beautiful Soup Library
+Beautiful Soup is a Python library used to extract information from HTML and XML documents. It is commonly used for web scraping.
+
+Installation
+pip install beautifulsoup4 requests
+
+Important functions
+Function	Purpose
+BeautifulSoup()	Creates a BeautifulSoup object
+find()	Finds the first matching HTML element
+find_all()	Finds all matching elements
+select()	Finds elements using CSS selectors
+get_text()	Extracts text from an element
+get()	Retrieves an HTML attribute
+prettify()	Displays formatted HTML
+find_next()	Finds the next matching element
+find_previous()	Finds the previous matching element
+
+# Extract info from a website
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://example.com"
+
+response = requests.get(url)
+
+soup = BeautifulSoup(response.text, "html.parser")
+
+print("Title:", soup.title.text)
+
+for link in soup.find_all("a"):
+    print(link.get("href"))
+
+# wikipedia page
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://en.wikipedia.org/wiki/Jensen_Huang"
+headers = {"User-Agent": "SimpleWikiReader/1.0"}
+
+res = requests.get(url, headers=headers, timeout=10)
+soup = BeautifulSoup(res.text, "html.parser")
+
+content = soup.find("div", id="mw-content-text")
+
+print("Title:", soup.find("h1", id="firstHeading").text)
+
+# Pick the first <p> that actually has text
+first_para = next(p.get_text(" ", strip=True) for p in content.find_all("p") if p.get_text(strip=True))
+print("\nFirst paragraph:", first_para)
+
+# Search inside article content and filter before taking 5
+print("\nLinks:")
+wiki_links = [
+    "https://en.wikipedia.org" + a["href"]
+    for a in content.find_all("a", href=True)
+    if a["href"].startswith("/wiki/") and ":" not in a["href"]
+]
+for link in wiki_links[:5]:
+    print(link)
+
+
+
+2. telnetlib Module
+The telnetlib module was traditionally used to establish Telnet connections and communicate with remote systems.
+
+Telnet is a network protocol that allows remote command-line access. It normally uses TCP port 23 and sends data without encryption.
+
+Important: telnetlib was deprecated in Python 3.11 and removed from the Python standard library in Python 3.13. The examples below are for Python 3.12 or earlier. For newer Python versions, use an appropriate third-party alternative or a maintained SSH library such as Paramiko.
+Important functions
+Function	Purpose
+Telnet()	Creates a Telnet connection
+open()	Connects to a remote host
+read_all()	Reads available data until connection closes
+read_until()	Reads until a specified string is received
+write()	Sends data
+close()	Closes the connection
+
+import telnetlib
+tn = telnetlib.Telnet("example.com", 23, timeout=5)
+print(tn.read_until(b"\n"))
+tn.close()
+
+
+Example 2: Checking whether a TCP port is accessible
+For a simple port-connectivity test, use the socket module instead of Telnet:
+
+import socket
+
+host = "example.com"
+port = 80
+
+s = socket.socket()
+s.settimeout(5)
+
+try:
+    s.connect((host, port))
+    print("Port is accessible")
+except OSError:
+    print("Connection failed")
+finally:
+    s.close()
+	
+3. win32evtlog Module
+The win32evtlog module is part of the PyWin32 package. It allows Python programs to access Windows Event Logs.
+
+Windows maintains event logs containing information about:
+- System events
+- Application errors
+- Security events
+- Service failures
+- Login and authentication events
+
+pip install pywin32
+
+Important functions
+Function	Purpose
+OpenEventLog()	Opens a Windows event log
+ReadEventLog()	Reads event records
+CloseEventLog()	Closes an event log
+GetNumberOfEventLogRecords()	Returns the number of records
+GetOldestEventLogRecord()	Returns the oldest record number
+
+System event logs
+import win32evtlog
+
+server = "localhost"
+log_type = "System"
+
+handle = win32evtlog.OpenEventLog(server, log_type)
+
+flags = (
+    win32evtlog.EVENTLOG_BACKWARDS_READ |
+    win32evtlog.EVENTLOG_SEQUENTIAL_READ
+)
+
+events = win32evtlog.ReadEventLog(handle, flags, 0)
+
+for event in events[:10]:
+    print("Event ID:", event.EventID)
+    print("Source:", event.SourceName)
+    print("Time:", event.TimeGenerated)
+    print("------------------------")
+
+win32evtlog.CloseEventLog(handle)
+
+Event records
+import win32evtlog
+
+handle = win32evtlog.OpenEventLog("localhost", "System")
+
+count = win32evtlog.GetNumberOfEventLogRecords(handle)
+
+print("Total event records:", count)
+
+win32evtlog.CloseEventLog(handle)
+
+Application event logs
+import win32evtlog
+
+handle = win32evtlog.OpenEventLog("localhost", "Application")
+
+flags = (
+    win32evtlog.EVENTLOG_BACKWARDS_READ |
+    win32evtlog.EVENTLOG_SEQUENTIAL_READ
+)
+
+events = win32evtlog.ReadEventLog(handle, flags, 0)
+
+for event in events[:10]:
+    print(event.EventID, event.SourceName)
+
+win32evtlog.CloseEventLog(handle)
+
+4. os Module
+The os module is a built-in Python module used to interact with the operating system.
+
+It provides functions for working with files, directories, environment variables and processes.
+
+No installation is required.
+Important functions
+Function	Purpose
+os.getcwd()	Returns current working directory
+os.chdir()	Changes working directory
+os.listdir()	Lists files and directories
+os.mkdir()	Creates a directory
+os.makedirs()	Creates nested directories
+os.remove()	Deletes a file
+os.rmdir()	Removes an empty directory
+os.rename()	Renames a file or directory
+os.path.exists()	Checks whether a path exists
+os.path.isfile()	Checks whether a path is a file
+os.path.isdir()	Checks whether a path is a directory
+os.path.getsize()	Returns file size
+os.environ	Accesses environment variables
+os.system()	Executes a system command
+
+import os
+
+print("Current directory:", os.getcwd())
+
+print("Files and directories:")
+print(os.listdir())
+
+os.mkdir("PythonLab")
+
+print("Directory created")
+
+os.chdir("PythonLab")
+
+print("New directory:", os.getcwd())
+
+import os
+
+filename = "sample.txt"
+
+if os.path.exists(filename):
+    print("File exists")
+
+    if os.path.isfile(filename):
+        print("It is a file")
+
+    print("File size:", os.path.getsize(filename))
+else:
+    print("File does not exist")
+	
+	
+evironment variables	
+import os
+
+print("PATH:", os.environ.get("PATH"))
+
+os.environ["MY_VARIABLE"] = "Python Lab"
+
+print(os.environ.get("MY_VARIABLE"))
+
+
+winreg Module
+The winreg module is a built-in Python module used to access the Windows Registry.
+
+The Windows Registry is a hierarchical database that stores configuration information about:
+- Windows operating system
+- Installed applications
+- Hardware devices
+- User preferences
+- System settings
+The Registry contains keys and values, similar to folders and data stored inside them.
+Important functions
+Function	Purpose
+OpenKey()	Opens an existing registry key
+CreateKey()	Creates a registry key
+QueryValueEx()	Reads a registry value
+SetValueEx()	Writes a registry value
+DeleteValue()	Deletes a registry value
+DeleteKey()	Deletes a registry key
+EnumKey()	Enumerates subkeys
+EnumValue()	Enumerates values
+CloseKey()	Closes a registry key
+
+Important Registry constants
+Constant	Description
+HKEY_LOCAL_MACHINE	Machine-wide configuration
+HKEY_CURRENT_USER	Current user's configuration
+HKEY_CLASSES_ROOT	File associations and registered classes
+HKEY_USERS	User profile information
+
+reading windows version info
+import winreg
+
+key = winreg.OpenKey(
+    winreg.HKEY_LOCAL_MACHINE,
+    r"SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+)
+
+product = winreg.QueryValueEx(key, "ProductName")[0]
+version = winreg.QueryValueEx(key, "CurrentVersion")[0]
+build = winreg.QueryValueEx(key, "CurrentBuild")[0]
+
+print("Windows:", product)
+print("Version:", version)
+print("Build:", build)
+
+winreg.CloseKey(key)
+
+
+6. wmi Module
+WMI stands for Windows Management Instrumentation.
+
+It is a Windows management technology that provides information about the computer's hardware, software and operating system.
+
+Python can use WMI to retrieve information such as:
+- Processor details
+- RAM information
+- Disk drives
+- Running processes
+- Installed operating system
+- Network adapters
+- BIOS details
+
+pip install wmi pywin32
+
+Important WMI classes
+WMI Class	Information
+Win32_OperatingSystem	Operating system details
+Win32_Processor	Processor information
+Win32_ComputerSystem	Computer and RAM details
+Win32_LogicalDisk	Disk drive information
+Win32_Process	Running processes
+Win32_NetworkAdapter	Network adapter information
+Win32_BIOS	BIOS information
+Win32_Service	Windows services
+
+Example 1: Operating system information
+import wmi
+
+c = wmi.WMI()
+
+for os_info in c.Win32_OperatingSystem():
+    print("OS:", os_info.Caption)
+    print("Version:", os_info.Version)
+    print("Architecture:", os_info.OSArchitecture)
+    print("Computer:", os_info.CSName)
+	
+processor info
+import wmi
+
+c = wmi.WMI()
+
+for cpu in c.Win32_Processor():
+    print("Processor:", cpu.Name)
+    print("Cores:", cpu.NumberOfCores)
+    print("Logical Processors:", cpu.NumberOfLogicalProcessors)
+
+RAM info
+import wmi
+
+c = wmi.WMI()
+
+for system in c.Win32_ComputerSystem():
+    ram = int(system.TotalPhysicalMemory) / (1024 ** 3)
+
+    print("Total RAM:", round(ram, 2), "GB")
+	
+Disk info
+import wmi
+
+c = wmi.WMI()
+
+for disk in c.Win32_LogicalDisk():
+    if disk.DriveType == 3:
+        print("Drive:", disk.DeviceID)
+        print("Size:", round(int(disk.Size) / (1024 ** 3), 2), "GB")
+        print("Free:", round(int(disk.FreeSpace) / (1024 ** 3), 2), "GB")
+
+Session 19 & 20 – Python File Management, Clipboard Operations, Digital Forensics and Cryptography
+
+shutil Module
+The shutil module is a built-in Python module used for high-level file and directory operations.
+
+While the os module provides functions to create, rename and delete files and directories, shutil provides additional functionality such as copying entire directory structures, moving files and creating archives.
+
+No installation is required.
+Important functions
+Function	Purpose
+shutil.copy()	Copies a file
+shutil.copy2()	Copies a file along with metadata
+shutil.copyfile()	Copies file contents
+shutil.copytree()	Copies an entire directory
+shutil.move()	Moves a file or directory
+shutil.rmtree()	Deletes a directory and its contents
+shutil.make_archive()	Creates an archive
+shutil.unpack_archive()	Extracts an archive
+shutil.disk_usage()	Displays disk usage
+shutil.which()	Locates an executable
+
+file copy
+
+import shutil
+
+shutil.copy("source.txt", "destination.txt")
+
+print("File copied")
+
+copy file with metadata (e.g. modification time)
+import shutil
+
+shutil.copy2("source.txt", "backup.txt")
+
+print("File copied with metadata")
+
+copy directory
+import shutil
+
+shutil.copytree("Documents", "Documents_Backup")
+
+print("Directory copied")
+
+move a file
+import shutil
+
+shutil.move("report.txt", "Backup/report.txt")
+
+print("File moved")
+
+check disk usage
+import shutil
+
+usage = shutil.disk_usage("C:\\")
+
+print("Total:", usage.total // (1024 ** 3), "GB")
+print("Used:", usage.used // (1024 ** 3), "GB")
+print("Free:", usage.free // (1024 ** 3), "GB")
+
+
+Windows Clipboard using win32clipboard
+The win32clipboard module is part of PyWin32. It allows Python programs to read from and write to the Windows Clipboard.
+
+The Windows Clipboard temporarily stores information such as:
+- Text copied using Ctrl+C
+- Text copied from a document
+- Images
+- Data copied between applications
+
+pip install pywin32
+
+Important functions
+Function	Purpose
+OpenClipboard()	Opens the Clipboard
+CloseClipboard()	Closes the Clipboard
+EmptyClipboard()	Clears existing Clipboard contents
+GetClipboardData()	Retrieves Clipboard data
+SetClipboardData()	Writes data to the Clipboard
+SetClipboardText()	Writes text to the Clipboard
+IsClipboardFormatAvailable()	Checks whether a particular data format is available
+EnumClipboardFormats()	Enumerates available Clipboard formats
+
+Copying text to clipboard
+
+import win32clipboard
+
+win32clipboard.OpenClipboard()
+
+win32clipboard.EmptyClipboard()
+
+win32clipboard.SetClipboardText("Hello from Python")
+
+win32clipboard.CloseClipboard()
+
+print("Text copied to Clipboard")
+
+# Run program and paste text in notepad using ctrl+v
+
+
+reading text from clipboard
+type something in notepad and do ctrl+c
+import win32clipboard
+
+win32clipboard.OpenClipboard()
+
+data = win32clipboard.GetClipboardData(
+    win32clipboard.CF_UNICODETEXT
+)
+
+print("Clipboard contents:", data)
+
+win32clipboard.CloseClipboard()
+
+Cryptography using PyCrypto / PyCryptodome
+Cryptography is the process of protecting information by converting readable data into an unreadable form.
+
+It is used for:
+- Secure communication
+- Password protection
+- Secure file storage
+- Digital signatures
+- Data integrity
+- Authentication
+PyCrypto versus PyCryptodome
+An important distinction for the practical sessions:
+- PyCrypto is the older Python cryptography library. Its last official release was version 2.6.1, and it is no longer actively maintained.
+- PyCryptodome is its maintained successor and provides a largely compatible API.
+For current Python installations, use PyCryptodome. It uses the same Crypto import namespace, so most introductory PyCrypto examples can be demonstrated with it. 
+PyPI+2
+
+Installation
+pip install pycryptodome
+
+Avoid installing the old pycrypto and pycryptodome packages together because they use the same Crypto package namespace and can interfere with each other.
+
+AES encryption
+from Crypto.Cipher import AES
+from Crypto.Random import get_random_bytes
+
+key = get_random_bytes(16)
+
+cipher = AES.new(key, AES.MODE_GCM)
+
+message = b"Confidential Information"
+
+ciphertext, tag = cipher.encrypt_and_digest(message)
+
+print("Key:", key.hex())
+print("Nonce:", cipher.nonce.hex())
+print("Ciphertext:", ciphertext.hex())
+print("Tag:", tag.hex())
+
+
+copy all the outputs and paste below as appropriate
+
+AES decryption
+
+from Crypto.Cipher import AES
+
+key = bytes.fromhex("00112233445566778899aabbccddeeff")
+
+nonce = bytes.fromhex("aabbccddeeff001122334455")
+
+ciphertext = bytes.fromhex("")
+
+tag = bytes.fromhex("")
+
+cipher = AES.new(key, AES.MODE_GCM, nonce=nonce)
+
+message = cipher.decrypt_and_verify(ciphertext, tag)
+
+print("Decrypted message:", message.decode())
+
+
+SHA-256 hash
+from Crypto.Hash import SHA256
+
+message = b"Hello Python"
+
+hash_object = SHA256.new(message)
+
+print("SHA-256:", hash_object.hexdigest())
+
+compare two messages
+from Crypto.Hash import SHA256
+
+message1 = b"Hello Python"
+message2 = b"Hello python"
+
+hash1 = SHA256.new(message1).hexdigest()
+hash2 = SHA256.new(message2).hexdigest()
+
+print("Hash 1:", hash1)
+print("Hash 2:", hash2)
+
+if hash1 == hash2:
+    print("Messages are identical")
+else:
+    print("Messages are different")
+	
+	
+RSA key generation
+from Crypto.PublicKey import RSA
+
+key = RSA.generate(2048)
+
+private_key = key.export_key()
+public_key = key.publickey().export_key()
+
+with open("private.pem", "wb") as f:
+    f.write(private_key)
+
+with open("public.pem", "wb") as f:
+    f.write(public_key)
+
+print("RSA Private Key:")
+print(private_key.decode())
+
+print("\nRSA Public Key:")
+print(public_key.decode())
+
+print("\nRSA keys generated")
+
+
+RSA encryption
+from Crypto.PublicKey import RSA
+from Crypto.Cipher import PKCS1_OAEP
+
+with open("public.pem", "rb") as f:
+    public_key = RSA.import_key(f.read())
+
+cipher = PKCS1_OAEP.new(public_key)
+
+message = b"Secret Message"
+
+encrypted = cipher.encrypt(message)
+
+print("Encrypted:", encrypted)
+
+
+RSA decryption
+from Crypto.PublicKey import RSA
+from Crypto.Cipher import PKCS1_OAEP
+
+with open("private.pem", "rb") as f:
+    private_key = RSA.import_key(f.read())
+
+cipher = PKCS1_OAEP.new(private_key)
+
+decrypted = cipher.decrypt(encrypted)
+
+print("Decrypted:", decrypted.decode())
+
+
+Digital signatures
+from Crypto.PublicKey import RSA
+from Crypto.Signature import pkcs1_15
+from Crypto.Hash import SHA256
+
+# Load private key
+with open("private.pem", "rb") as f:
+    private_key = RSA.import_key(f.read())
+
+message = b"Confidential Information"
+
+# Calculate hash
+hash_value = SHA256.new(message)
+
+# Generate digital signature
+signature = pkcs1_15.new(private_key).sign(hash_value)
+
+print("Original message:", message)
+print("Digital Signature:", signature.hex())
+
+# Save signature
+with open("signature.bin", "wb") as f:
+    f.write(signature)
+
+print("Digital signature generated")
+
+verification
+from Crypto.PublicKey import RSA
+from Crypto.Signature import pkcs1_15
+from Crypto.Hash import SHA256
+
+# Load public key
+with open("public.pem", "rb") as f:
+    public_key = RSA.import_key(f.read())
+
+# Original message
+message = b"Confidential Information"
+
+# Read signature
+with open("signature.bin", "rb") as f:
+    signature = f.read()
+
+# Calculate hash of received message
+hash_value = SHA256.new(message)
+
+# Verify signature
+try:
+    pkcs1_15.new(public_key).verify(hash_value, signature)
+    print("Signature is valid")
+except (ValueError, TypeError):
+    print("Signature is invalid")
+###
+Introduction to PyPDF
+- PyPDF is a Python library used to work with PDF documents.
+- It allows Python programs to read, extract, modify and write PDF files.
+- It can extract text from PDF documents.
+- It can merge multiple PDF files.
+- It can split a PDF into individual pages.
+- It can rotate, crop and rearrange pages.
+
+pip install pypdf
+
+Class	Purpose
+PdfReader	Reads an existing PDF file
+PdfWriter	Creates or modifies a PDF file
+PageObject	Represents an individual PDF page
+PdfMerger	Older interface for merging PDFs; use PdfWriter in current code
+
+read a pdf
+from pypdf import PdfReader
+
+reader = PdfReader("sample.pdf")
+
+print("Number of pages:", len(reader.pages))
+print("Metadata:", reader.metadata)
+
+extract text from a pdf
+from pypdf import PdfReader
+
+reader = PdfReader("sample.pdf")
+
+for i, page in enumerate(reader.pages):
+    print("Page:", i + 1)
+    print(page.extract_text())
+    print("----------------")
+	
+extract text from a particular page
+from pypdf import PdfReader
+
+reader = PdfReader("sample.pdf")
+
+page_number = 2
+
+page = reader.pages[page_number]
+
+text = page.extract_text()
+
+print(text)
+
+pdf metadata
+from pypdf import PdfReader
+
+reader = PdfReader("sample.pdf")
+
+metadata = reader.metadata
+
+print("Title:", metadata.title)
+print("Author:", metadata.author)
+print("Subject:", metadata.subject)
+print("Creator:", metadata.creator)
+print("Producer:", metadata.producer)
+
+merge pdfs
+from pypdf import PdfWriter
+
+writer = PdfWriter()
+
+files = ["chapter1.pdf", "chapter2.pdf", "chapter3.pdf"]
+
+for file in files:
+    writer.append(file)
+
+writer.write("combined.pdf")
+
+print("PDF files merged")
+
+split pdf
+from pypdf import PdfReader, PdfWriter
+
+reader = PdfReader("sample.pdf")
+
+writer = PdfWriter()
+
+writer.add_page(reader.pages[0])
+writer.add_page(reader.pages[1])
+
+with open("first_two_pages.pdf", "wb") as f:
+    writer.write(f)
+
+print("Pages extracted")
+
+
+rotate pdf
+from pypdf import PdfReader, PdfWriter
+
+reader = PdfReader("sample.pdf")
+writer = PdfWriter()
+
+page = reader.pages[0]
+
+page.rotate(90)
+
+writer.add_page(page)
+
+with open("rotated.pdf", "wb") as f:
+    writer.write(f)
+
+print("Page rotated")
+
+
+reorder pages
+from pypdf import PdfReader, PdfWriter
+
+reader = PdfReader("sample.pdf")
+writer = PdfWriter()
+
+writer.add_page(reader.pages[2])
+writer.add_page(reader.pages[0])
+writer.add_page(reader.pages[1])
+
+with open("reordered.pdf", "wb") as f:
+    writer.write(f)
+
+print("Pages reordered")
+
+
+encrypt pdf
+from pypdf import PdfReader, PdfWriter
+
+reader = PdfReader("sample.pdf")
+writer = PdfWriter()
+
+writer.append(reader)
+
+writer.encrypt(
+    user_password="student123",
+    owner_password="admin123"
+)
+
+with open("protected.pdf", "wb") as f:
+    writer.write(f)
+
+print("PDF encrypted")
+
+
+reading encrypted pdf
+from pypdf import PdfReader
+
+reader = PdfReader("protected.pdf")
+
+if reader.is_encrypted:
+
+    result = reader.decrypt("student123")
+
+    if result:
+        print("PDF decrypted")
+
+        print("Number of pages:", len(reader.pages))
+
+        print(reader.pages[0].extract_text())
+
+    else:
+        print("Incorrect password")
+		
+		
+###
+Python imaging library
+- PIL stands for Python Imaging Library.
+- It is used for image processing and manipulation.
+- It allows Python programs to open, create, modify and save images.
+- The original PIL library is no longer actively maintained.
+- Pillow is its actively maintained successor.
+- It supports formats such as JPEG, PNG, GIF, BMP and TIFF.
+
+pip install pillow
+
+Module	Purpose
+Image	Opens, creates and manipulates images
+ImageDraw	Draws shapes and text on images
+ImageFont	Loads fonts for drawing text
+ImageFilter	Applies image filters
+ImageEnhance	Adjusts brightness, contrast, colour and sharpness
+ImageOps	Provides common image operations
+ImageChops	Performs mathematical operations on images
+
+open and display an image
+from PIL import Image
+
+img = Image.open("photo.jpg")
+
+print("Image format:", img.format)
+print("Image size:", img.size)
+print("Image mode:", img.mode)
+
+img.show()
+
+create a new image
+from PIL import Image
+
+img = Image.new(
+    "RGB",
+    (400, 300),
+    color="white"
+)
+
+img.show()
+
+img.save("new_image.png")
+
+resize image
+from PIL import Image
+
+img = Image.open("photo.jpg")
+
+resized = img.resize((300, 200))
+
+resized.save("resized.jpg")
+
+resized.show()
+
+
+crop an image
+from PIL import Image
+
+img = Image.open("photo.jpg")
+
+cropped = img.crop((50, 50, 250, 200))
+
+cropped.save("cropped.jpg")
+
+cropped.show()
+
+
+rotate/flip image
+from PIL import Image
+
+img = Image.open("photo.jpg")
+
+rotated = img.rotate(90)
+
+rotated.save("rotated.jpg")
+
+flipped = img.transpose(
+    Image.Transpose.FLIP_LEFT_RIGHT
+)
+
+flipped.save("flipped.jpg")
+
+
+convert image format
+from PIL import Image
+
+img = Image.open("photo.jpg")
+
+img.save("photo.png")
+
+img.save("photo.bmp")
+
+print("Images converted")
+
+
+change colour mode
+from PIL import Image
+
+img = Image.open("photo.jpg")
+
+gray = img.convert("L")
+
+gray.save("grayscale.jpg")
+
+black_white = img.convert("1")
+
+black_white.save("black_white.png")
+
+
+apply image filter
+from PIL import Image, ImageFilter
+
+img = Image.open("photo.jpg")
+
+blurred = img.filter(ImageFilter.BLUR)
+
+sharpened = img.filter(ImageFilter.SHARPEN)
+
+edges = img.filter(ImageFilter.FIND_EDGES)
+
+blurred.save("blurred.jpg")
+sharpened.save("sharpened.jpg")
+edges.save("edges.jpg")
+
+
+adjust brightness and contrast
+from PIL import Image, ImageEnhance
+
+img = Image.open("photo.jpg")
+
+brightness = ImageEnhance.Brightness(img)
+
+bright_img = brightness.enhance(1.5)
+
+contrast = ImageEnhance.Contrast(img)
+
+contrast_img = contrast.enhance(2.0)
+
+bright_img.save("bright.jpg")
+contrast_img.save("contrast.jpg")
+
+add text to image
+from PIL import Image, ImageDraw, ImageFont
+
+img = Image.open("photo.jpg")
+
+draw = ImageDraw.Draw(img)
+
+font = ImageFont.truetype(
+    "arial.ttf",
+    30
+)
+
+draw.text(
+    (50, 50),
+    "Python Imaging",
+    fill="red",
+    font=font
+)
+
+img.save("text_image.jpg")
+
+
+create a thumbnell
+from PIL import Image
+
+img = Image.open("photo.jpg")
+
+img.thumbnail((150, 150))
+
+img.save("thumbnail.jpg")
+
+img.show()
+
+combine images
+from PIL import Image
+
+img1 = Image.open("image1.jpg").convert("RGB")
+img2 = Image.open("image2.jpg").convert("RGB")
+
+img2 = img2.resize(img1.size)
+
+combined = Image.blend(img1, img2, 0.5)
+
+combined.save("combined.jpg")
+
+combined.show()
+############
+Dpkt – Python Packet Analysis Library
+- dpkt is a Python library used for parsing and analysing network packets.
+- It supports reading and writing packet capture (PCAP) files.
+- It can decode protocols such as Ethernet, IP, TCP, UDP, ICMP and DNS.
+- It is useful for network monitoring, traffic analysis and digital forensics.
+- It allows packet analysis without manually decoding raw packet bytes.
+
+pip install dpkt
+
+- Analysing network traffic captured in PCAP files.
+- Extracting source and destination IP addresses.
+- Identifying TCP and UDP traffic.
+- Analysing DNS queries and responses.
+- Studying network communication patterns.
+- Investigating suspicious network activity.
+- Extracting packet statistics.
+Slide 3: Important Dpkt Modules
+Module / Class	Purpose
+dpkt.pcap.Reader	Reads PCAP files
+dpkt.pcap.Writer	Writes PCAP files
+dpkt.ethernet.Ethernet	Parses Ethernet frames
+dpkt.ip.IP	Parses IPv4 packets
+dpkt.ip6.IP6	Parses IPv6 packets
+dpkt.tcp.TCP	Parses TCP segments
+dpkt.udp.UDP	Parses UDP datagrams
+dpkt.icmp.ICMP	Parses ICMP packets
+dpkt.dns.DNS	Parses DNS messages
+
+A PCAP file contains captured network packets.
+
+Dpkt provides the pcap.Reader class to read packets.
+import dpktwith open("capture.pcap", "rb") as f:    pcap = dpkt.pcap.Reader(f)    for timestamp, buffer in pcap:        print("Timestamp:", timestamp)        print("Packet size:", len(buffer))
+
+
+Read an Ethernet frame
+import dpkt
+
+with open("capture.pcap", "rb") as f:
+
+    pcap = dpkt.pcap.Reader(f)
+
+    for timestamp, buffer in pcap:
+
+        eth = dpkt.ethernet.Ethernet(buffer)
+
+        print("Source MAC:", eth.src.hex(":"))
+        print("Destination MAC:", eth.dst.hex(":"))
+        print("Ethernet Type:", hex(eth.type))
+
+IP4 data
+
+import dpkt
+import socket
+
+with open("capture.pcap", "rb") as f:
+
+    pcap = dpkt.pcap.Reader(f)
+
+    for timestamp, buffer in pcap:
+
+        eth = dpkt.ethernet.Ethernet(buffer)
+
+        if isinstance(eth.data, dpkt.ip.IP):
+
+            ip = eth.data
+
+            src = socket.inet_ntoa(ip.src)
+            dst = socket.inet_ntoa(ip.dst)
+
+            print("Source IP:", src)
+            print("Destination IP:", dst)
+
+
+TCP/UDP
+import dpkt
+
+with open("capture.pcap", "rb") as f:
+
+    pcap = dpkt.pcap.Reader(f)
+
+    for timestamp, buffer in pcap:
+
+        eth = dpkt.ethernet.Ethernet(buffer)
+
+        if isinstance(eth.data, dpkt.ip.IP):
+
+            ip = eth.data
+
+            if isinstance(ip.data, dpkt.tcp.TCP):
+                print("TCP Packet")
+
+            elif isinstance(ip.data, dpkt.udp.UDP):
+                print("UDP Packet")
+
+
+
+
+
+
